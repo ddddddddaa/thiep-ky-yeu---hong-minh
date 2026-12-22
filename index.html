@@ -34,10 +34,11 @@ HTML
       color: var(--ink);
       display: flex;
       justify-content: center;
-      padding: 24px 12px;
+      padding: 58px 12px 28px;
       line-height: 1.65;
     }
     .board {
+      position: relative;
       width: 100%;
       max-width: 520px;
       background: linear-gradient(180deg, #fff8f7 0%, var(--card) 58%, var(--card-deep) 100%);
@@ -45,7 +46,18 @@ HTML
       outline: 3px solid rgba(255, 255, 255, 0.75);
       border-radius: 36px;
       box-shadow: 0 18px 42px rgba(72, 54, 52, 0.22), inset 0 0 0 2px var(--border-inner);
-      padding: 28px 22px;
+      padding: 46px 22px 28px;
+    }
+    .top-bow {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 168px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(125, 80, 87, 0.22));
+      z-index: 3;
     }
     .top-bar {
       text-align: center;
@@ -63,7 +75,7 @@ HTML
       font-size: 2rem;
       line-height: 1.25;
       color: var(--rose-dark);
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
       margin-bottom: 6px;
     }
     .subtitle { font-size: 1rem; color: var(--ink-soft); }
@@ -148,6 +160,41 @@ HTML
 </head>
 <body>
   <div class="board">
+    <svg class="top-bow" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bowLoopL" x1="15" y1="20" x2="105" y2="75" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f5c6c4" />
+          <stop offset="55%" stop-color="#e3a4a6" />
+          <stop offset="100%" stop-color="#c9848b" />
+        </linearGradient>
+        <linearGradient id="bowLoopR" x1="205" y1="20" x2="115" y2="75" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f5c6c4" />
+          <stop offset="55%" stop-color="#e3a4a6" />
+          <stop offset="100%" stop-color="#c9848b" />
+        </linearGradient>
+        <linearGradient id="bowKnot" x1="94" y1="32" x2="126" y2="76" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f2b8b7" />
+          <stop offset="100%" stop-color="#b9727b" />
+        </linearGradient>
+        <linearGradient id="bowTail" x1="110" y1="56" x2="110" y2="106" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#df9fa2" />
+          <stop offset="100%" stop-color="#c47c84" />
+        </linearGradient>
+      </defs>
+      <!-- Ruy băng rủ -->
+      <path d="M102 58 C84 74, 62 92, 46 102 L62 106 C76 94, 92 78, 108 66 Z" fill="url(#bowTail)" stroke="#9d5d66" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M118 58 C136 74, 158 92, 174 102 L158 106 C144 94, 128 78, 112 66 Z" fill="url(#bowTail)" stroke="#9d5d66" stroke-width="1.5" stroke-linejoin="round" />
+      <!-- Cánh nơ trái -->
+      <path d="M98 46 C72 12, 22 14, 14 44 C8 66, 48 82, 98 58 Z" fill="url(#bowLoopL)" stroke="#9d5d66" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M94 46 C74 26, 38 28, 32 46 C44 54, 70 54, 94 52" stroke="#ffe9e8" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+      <!-- Cánh nơ phải -->
+      <path d="M122 46 C148 12, 198 14, 206 44 C212 66, 172 82, 122 58 Z" fill="url(#bowLoopR)" stroke="#9d5d66" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M126 46 C146 26, 182 28, 188 46 C176 54, 150 54, 126 52" stroke="#ffe9e8" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+      <!-- Nút thắt giữa -->
+      <rect x="94" y="34" width="32" height="36" rx="13" fill="url(#bowKnot)" stroke="#9d5d66" stroke-width="1.8" />
+      <path d="M101 41 C107 39, 113 39, 119 41" stroke="#fff0ef" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+    </svg>
+
     <div class="top-bar">
       <span>Chủ Nhật, 03/01/2027 · 10:30 AM</span>
     </div>
@@ -192,7 +239,7 @@ HTML
       <p style="color: var(--ink-soft);">09 Hoàng Diệu, Tuy Hòa, Đắk Lắk</p>
       <div class="btn-row">
         <a class="btn btn-primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=THPT+Nguyễn+Huệ+09+Hoàng+Diệu+Tuy+Hòa+Đắk+Lắk">Chỉ đường</a>
-        <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ch%E1%BB%A5p+k%E1%BB%B7+y%E1%BA%BFu+12A12+-+L%C3%AA+H%E1%BB%93ng+Minh&dates=20270103T033000Z/20270103T053000Z&location=THPT+Nguy%E1%BB%85n+Hu%E1%BB%87,+09+Ho%C3%A0ng+Di%E1%BB%87u,+Tuy+H%C3%B2a,+%C4%90%E1%BA%AFk+L%E1%BA%AFk">Lưu vào lịch</a>
+        <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=L%E1%BB%85+t%E1%BB%91t+nghi%E1%BB%87p+%26+K%E1%BB%B7+y%E1%BA%BFu+12A12+-+L%C3%AA+H%E1%BB%93ng+Minh&dates=20270103T033000Z/20270103T053000Z&location=THPT+Nguy%E1%BB%85n+Hu%E1%BB%87,+09+Ho%C3%A0ng+Di%E1%BB%87u,+Tuy+H%C3%B2a">Lưu vào lịch</a>
       </div>
     </div>
 
