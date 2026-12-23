@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư mời tham gia lễ tốt nghiệp – Lê Hồng Minh 12A12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stripe-a: #b8b9a1;
+      --stripe-b: #e6e1d3;
+      --card: #fdf3f1;
+      --card-deep: #f6e4e0;
+      --border: #e4cbc5;
+      --border-inner: #d3b2ab;
+      --ink: #645352;
+      --ink-soft: rgba(100, 83, 82, 0.78);
+      --rose: #9b6b72;
+      --rose-dark: #7d5057;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--stripe-a) 0px,
+        var(--stripe-a) 22px,
+        var(--stripe-b) 22px,
+        var(--stripe-b) 44px
+      );
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 58px 12px 28px;
+      line-height: 1.65;
+    }
+    .board {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(180deg, #fff8f7 0%, var(--card) 58%, var(--card-deep) 100%);
+      border: 10px solid var(--border);
+      outline: 3px solid rgba(255, 255, 255, 0.75);
+      border-radius: 36px;
+      box-shadow: 0 18px 42px rgba(72, 54, 52, 0.22), inset 0 0 0 2px var(--border-inner);
+      padding: 46px 22px 28px;
+    }
+    .top-bow {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 168px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(125, 80, 87, 0.22));
+      z-index: 3;
+    }
+    .top-bar {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      border-bottom: 1.5px dashed var(--border-inner);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+    h2, .serif { font-family: 'Cormorant Garamond', serif; }
+    .hero { text-align: center; margin-bottom: 26px; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: var(--rose-dark);
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+    .subtitle { font-size: 1rem; color: var(--ink-soft); }
+    .avatar-wrap {
+      margin: 18px auto 10px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      overflow: hidden;
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .owner-tag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.55rem; font-weight: 700; color: var(--rose); }
+    .section { border-top: 1.5px dashed var(--border-inner); padding: 22px 0; text-align: center; }
+    .section h2 { font-size: 1.85rem; color: var(--rose-dark); margin-bottom: 4px; }
+    .note { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 14px; font-style: italic; }
+    .invite-box {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.98rem;
+    }
+    .signature { text-align: right; margin-top: 12px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.4rem; font-weight: 700; color: var(--rose); }
+    .date-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 14px;
+      margin: 12px 0;
+    }
+    .date-big { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; line-height: 1.05; color: var(--rose-dark); margin: 6px 0; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    .cd-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 4px; }
+    .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; color: var(--rose-dark); display: block; line-height: 1.1; }
+    .cd-label { font-size: 0.78rem; color: var(--ink-soft); }
+    .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1.5px solid var(--rose);
+      color: var(--rose-dark);
+      background: #fff;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .form-box input[type="text"], .form-box textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .radio-row { display: flex; justify-content: center; gap: 20px; margin-bottom: 12px; font-size: 0.95rem; }
+    .wish-list { text-align: left; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .wish-item {
+      background: rgba(255, 255, 255, 0.88);
+      border-left: 3px solid var(--rose);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .footer { border-top: 1.5px dashed var(--border-inner); padding-top: 18px; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <svg class="top-bow" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bowLoopL" x1="15" y1="20" x2="105" y2="75" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f5c6c4" />
+          <stop offset="55%" stop-color="#e3a4a6" />
+          <stop offset="100%" stop-color="#c9848b" />
+        </linearGradient>
+        <linearGradient id="bowLoopR" x1="205" y1="20" x2="115" y2="75" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f5c6c4" />
+          <stop offset="55%" stop-color="#e3a4a6" />
+          <stop offset="100%" stop-color="#c9848b" />
+        </linearGradient>
+        <linearGradient id="bowKnot" x1="94" y1="32" x2="126" y2="76" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f2b8b7" />
+          <stop offset="100%" stop-color="#b9727b" />
+        </linearGradient>
+        <linearGradient id="bowTail" x1="110" y1="56" x2="110" y2="106" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#df9fa2" />
+          <stop offset="100%" stop-color="#c47c84" />
+        </linearGradient>
+      </defs>
+      <path d="M102 58 C84 74, 62 92, 46 102 L62 106 C76 94, 92 78, 108 66 Z" fill="url(#bowTail)" stroke="#9d5d66" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M118 58 C136 74, 158 92, 174 102 L158 106 C144 94, 128 78, 112 66 Z" fill="url(#bowTail)" stroke="#9d5d66" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M98 46 C72 12, 22 14, 14 44 C8 66, 48 82, 98 58 Z" fill="url(#bowLoopL)" stroke="#9d5d66" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M94 46 C74 26, 38 28, 32 46 C44 54, 70 54, 94 52" stroke="#ffe9e8" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+      <path d="M122 46 C148 12, 198 14, 206 44 C212 66, 172 82, 122 58 Z" fill="url(#bowLoopR)" stroke="#9d5d66" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M126 46 C146 26, 182 28, 188 46 C176 54, 150 54, 126 52" stroke="#ffe9e8" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+      <rect x="94" y="34" width="32" height="36" rx="13" fill="url(#bowKnot)" stroke="#9d5d66" stroke-width="1.8" />
+      <path d="M101 41 C107 39, 113 39, 119 41" stroke="#fff0ef" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+    </svg>
+
+    <div class="top-bar">
+      <span>Chủ Nhật, 03/01/2027 · 10:30 AM</span>
+    </div>
+
+    <div class="hero">
+      <h1>Thư mời tham gia lễ tốt nghiệp</h1>
+      <div class="subtitle">Lớp 12A12 · THPT Nguyễn Huệ · Niên khoá 2024 – 2027</div>
+      <div class="avatar-wrap">
+        <img src="avatar.jpg" alt="Ảnh của Hồng Minh" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:0.85rem;color:#7d5057;text-align:center;padding:6px;\'>Thay ảnh<br>avatar.jpg</span>'" />
+      </div>
+      <div class="owner-tag">Hồng Minh</div>
+    </div>
+
+    <div class="section">
+      <h2>Lời mời</h2>
+      <div class="note">— trân trọng kính mời —</div>
+      <div class="invite-box">
+        <p style="margin-bottom: 10px;">Gửi bạn,</p>
+        <p>Ba năm cấp ba trôi nhanh như một cái chớp mắt. Buổi chụp kỷ yếu của tớ diễn ra lúc <strong>10:30 AM</strong> — rất mong có cậu ở đó, cùng lưu lại khoảnh khắc thanh xuân rực rỡ nhất của chúng mình!</p>
+        <div class="signature">— Lê Hồng Minh</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Buổi chụp ảnh kỷ yếu</h2>
+      <div class="date-card">
+        <div>Chủ Nhật · 10:30 AM</div>
+        <div class="date-big">03 / 01 / 2027</div>
+        <div class="note" style="margin-bottom: 0;">Đừng quên có mặt đúng giờ nha</div>
+        <div class="countdown">
+          <div class="cd-item"><span class="cd-num" id="d">00</span><span class="cd-label">ngày</span></div>
+          <div class="cd-item"><span class="cd-num" id="h">00</span><span class="cd-label">giờ</span></div>
+          <div class="cd-item"><span class="cd-num" id="m">00</span><span class="cd-label">phút</span></div>
+          <div class="cd-item"><span class="cd-num" id="s">00</span><span class="cd-label">giây</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Địa điểm</h2>
+      <p style="font-weight: 700; font-size: 1.08rem; margin-bottom: 4px;">Sân trường THPT Nguyễn Huệ</p>
+      <p style="color: var(--ink-soft);">09 Hoàng Diệu, Tuy Hòa, Đắk Lắk</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=THPT+Nguyễn+Huệ+09+Hoàng+Diệu+Tuy+Hòa+Đắk+Lắk">Chỉ đường</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=L%E1%BB%85+t%E1%BB%91t+nghi%E1%BB%87p+%26+K%E1%BB%B7+y%E1%BA%BFu+12A12+-+L%C3%AA+H%E1%BB%93ng+Minh&dates=20270103T033000Z/20270103T053000Z&location=THPT+Nguy%E1%BB%85n+Hu%E1%BB%87,+09+Ho%C3%A0ng+Di%E1%BB%87u,+Tuy+H%C3%B2a">Lưu vào lịch</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Viết lưu bút</h2>
+      <div class="note">gửi vài lời nhắn cho tớ nha</div>
+      <div class="form-box">
+        <input type="text" id="sender" placeholder="Tên của bạn..." />
+        <textarea id="wish" rows="3" placeholder="Ghi gì đó cho tớ..."></textarea>
+        <div class="radio-row">
+          <label><input type="radio" name="attend" value="Có mặt" checked /> Có mặt</label>
+          <label><input type="radio" name="attend" value="Xin phép vắng" /> Xin phép vắng</label>
+        </div>
+        <button class="btn btn-primary" id="wishBtn" type="button" onclick="addWish()">Gửi lưu bút</button>
+        <div id="wishStatus" class="note" style="margin-top: 10px; margin-bottom: 0; color: var(--rose-dark);"></div>
+      </div>
+      <div class="wish-list" id="wishList"></div>
+    </div>
+
+    <div class="footer">
+      <div class="serif" style="font-style: italic; font-size: 1.4rem; color: var(--rose-dark);">Hẹn gặp cậu ngày hôm đó</div>
+      <div>Lê Hồng Minh · 12A12</div>
+    </div>
+  </div>
+
+  <script>
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkjbqpeg';
+    const target = new Date('2027-01-03T10:30:00+07:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function addWish() {
+      const senderInput = document.getElementById('sender');
+      const wishInput = document.getElementById('wish');
+      const btn = document.getElementById('wishBtn');
+      const statusEl = document.getElementById('wishStatus');
+      const name = senderInput.value.trim() || 'Bạn giấu tên';
+      const text = wishInput.value.trim();
+      const attend = document.querySelector('input[name="attend"]:checked').value;
+      if (!text) {
+        statusEl.style.color = 'var(--rose)';
+        statusEl.textContent = 'Cậu nhớ viết vài dòng lưu bút trước khi gửi nha.';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi...';
+      statusEl.textContent = '';
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ ten_khach: name, tham_du: attend, luu_but: text, thiep: 'Lê Hồng Minh - 12A12' })
+        });
+        if (!res.ok) throw new Error('Gửi thất bại');
+        const el = document.createElement('div');
+        el.className = 'wish-item';
+        el.innerHTML = `<strong>${escapeHtml(name)}</strong> (${escapeHtml(attend)}):<br>${escapeHtml(text).replace(/\n/g, '<br>')}`;
+        document.getElementById('wishList').prepend(el);
+        wishInput.value = '';
+        statusEl.style.color = 'var(--rose-dark)';
+        statusEl.textContent = 'Đã gửi lưu bút thành công! Cảm ơn cậu nhiều nha.';
+      } catch (err) {
+        statusEl.style.color = 'var(--rose)';
+        statusEl.textContent = 'Gửi chưa thành công, cậu thử lại sau ít phút nhé.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Gửi lưu bút';
+      }
+    }
+  </script>
+</body>
+</html>
